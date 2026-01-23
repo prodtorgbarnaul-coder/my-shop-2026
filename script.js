@@ -48,5 +48,11 @@ document.addEventListener('DOMContentLoaded', () => {
         location.href = '/';
     });
 });
-
+// scripts.js
+function logoutAdmin() {
+    localStorage.clear();
+    alert('Вы вышли из системы.');
+    location.reload();
+}
 // More functionalities can be added here...
+
