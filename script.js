@@ -18,5 +18,35 @@ const cartButton = document.querySelector('#cart-button');
 if (cartButton) {
     cartButton.addEventListener('click', () => alert('This is where you would implement shopping cart functionality.'));
 }
+document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('login-form');
+    const clientsData = JSON.parse(localStorage.getItem('clients') || '[]');
+
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        const clientName = document.getElementById('client-name').value;
+        const clientPhone = document.getElementById('client-phone').value;
+
+        // Проверка существования клиента
+        const existingClient = clientsData.find(client => client.phone === clientPhone);
+
+        if (existingClient) {
+            alert('Клиент уже зарегистрирован.');
+        } else {
+            // Добавляем нового клиента
+            clientsData.push({
+                name: clientName,
+                phone: clientPhone
+            });
+
+            localStorage.setItem('clients', JSON.stringify(clientsData));
+            alert('Регистрация успешна!');
+        }
+
+        // Перенаправляем обратно на главную страницу
+        location.href = '/';
+    });
+});
 
 // More functionalities can be added here...
