@@ -1,4 +1,3 @@
-
 <!-- admin.html -->
 <div class="admin-nav">
     <ul>
@@ -7,4 +6,16 @@
     </ul>
 </div>
 
-<script src="./assets/scripts.js"></script>
+<script>
+    function logoutAdmin() {
+        // Очищаем данные текущего пользователя
+        localStorage.removeItem('currentUser');
+        localStorage.removeItem('isLoggedIn');
+
+        // Сообщаем пользователю
+        alert('До свидания!');
+
+        // Перенаправляем на главную страницу или на страницу входа
+        window.location.href = "/";  // Или замените "/" на нужный путь, например, "/login.html"
+    }
+</script>
